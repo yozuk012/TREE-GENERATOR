@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "bin": {
+    "tree-gen": "./cli.js",
     "mytree": "./cli.js"
   },
   "scripts": {

@@ -103,5 +103,6 @@ async function generateTree(targetPath) {
 }
 
 module.exports = {
-    generateTree
+    generateTree,
+    isIgnored
 };

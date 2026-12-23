@@ -55,29 +55,18 @@ cd project-tree-generator
 npm install
 ```
 
-### 3. Setup Command Global (Agar bisa dipakai di mana saja)
+### 3. Setup Command Global (Windows, macOS, dan Linux)
 
-#### 🪟 Untuk Windows (Paling Stabil)
-
-Buat file bernama `tree-gen.bat` di folder:
-```
-C:\Users\NamaAnda\AppData\Roaming\npm
-```
-*(Buat folder `npm` jika belum ada)*
-
-Isi file `tree-gen.bat` dengan kode berikut:
-```bat
-@echo off
-node "E:\Tools\Tree-Generator\cli.js" %*
-```
-> ⚠️ **Penting:** Ganti path `E:\Tools\Tree-Generator\cli.js` dengan **path absolut** folder project Anda di komputer.
-
-#### 🍎 Untuk Mac / Linux / Git Bash
-
-Cukup jalankan perintah berikut di dalam folder project:
+Jalankan perintah berikut di dalam folder project. `npm link` akan membuat command `tree-gen` tersedia secara global, termasuk shim `.cmd` untuk Windows:
 ```bash
 npm link
 ```
+
+Jika terminal menampilkan `command not found` (atau Windows tidak mengenali command), pastikan lokasi executable npm global ada di `PATH`. Lihat prefix npm dengan:
+```bash
+npm config get prefix
+```
+Di Windows, tambahkan direktori prefix tersebut ke `PATH`. Di macOS/Linux, tambahkan direktori `bin` di dalam prefix (misalnya `<prefix>/bin`). Buka ulang terminal setelah mengubah `PATH`.
 
 ---
 
@@ -94,6 +83,11 @@ tree-gen .
 **Output:**
 - File `tree.txt` akan dibuat di dalam folder tersebut.
 - Preview struktur tree akan ditampilkan di terminal.
+- Tambahkan `-w` agar file tree diperbarui otomatis saat isi folder berubah (Windows, macOS, dan Linux):
+
+```bash
+tree-gen . -w
+```
 
 ### 2. Generate tree di folder spesifik
 
@@ -127,11 +121,13 @@ Penggunaan:
 Options:
   -h, --help       Tampilkan bantuan ini
   -o, --output     Simpan hasil ke nama file spesifik (default: tree.txt)
+  -w, --watch      Pantau perubahan dan perbarui tree secara otomatis
 
 Contoh:
   tree-gen .                          (Otomatis buat file 'tree.txt' di folder ini)
   tree-gen C:/Users/Name/project      (Otomatis buat file 'tree.txt' di folder tersebut)
   tree-gen . -o struktur.md           (Simpan dengan nama custom 'struktur.md')
+  tree-gen . -w                       (Perbarui tree saat isi folder berubah)
 ```
 
 ---
