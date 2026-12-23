@@ -1,4 +1,4 @@
-# README ini adalah berisi dokumentasi lengkap untuk project **Project Tree Generator**. Anda bisa menyalin seluruh isi README ini ke file `README.md` di repository Anda.
+# README ini adalah berisi dokumentasi lengkap untuk project **Project Tree Generator**.
 
 ```markdown
 # 🌳 Project Tree Generator 
